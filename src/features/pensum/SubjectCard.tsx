@@ -8,6 +8,8 @@ interface Props {
   isSelected?: boolean
   isPrereq?: boolean
   onClick?: (code: string) => void
+  // Nombre de la materia del pensum que cubre a esta.
+  equivalentName?: string
 }
 
 export const SubjectCard = memo(function SubjectCard({
@@ -15,6 +17,7 @@ export const SubjectCard = memo(function SubjectCard({
   isSelected = false,
   isPrereq = false,
   onClick,
+  equivalentName,
 }: Props) {
   return (
     <div
@@ -27,7 +30,12 @@ export const SubjectCard = memo(function SubjectCard({
         isPrereq && 'ring-2 ring-offset-1 ring-orange-400',
       )}
     >
-      <div className="font-semibold line-clamp-2 leading-tight">{s.name}</div>
+      <div>
+        <div className="font-semibold line-clamp-2 leading-tight">{s.name}</div>
+        {equivalentName ? (
+          <div className="mt-0.5 line-clamp-2 leading-tight">Equivale a {equivalentName}</div>
+        ) : null}
+      </div>
       <div className="flex justify-between items-end opacity-70">
         <span className="font-mono">{s.code}</span>
         <span className="text-right leading-tight">

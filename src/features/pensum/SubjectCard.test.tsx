@@ -9,7 +9,7 @@ const base = subjects[0]
 
 function card(overrides: Partial<Subject> = {}, props: { isSelected?: boolean; isPrereq?: boolean } = {}) {
   render(<SubjectCard subject={{ ...base, ...overrides }} {...props} />)
-  return screen.getByText(overrides.name ?? base.name).parentElement!
+  return screen.getByText(overrides.name ?? base.name).parentElement!.parentElement!
 }
 
 describe('SubjectCard', () => {
@@ -56,5 +56,11 @@ describe('SubjectCard', () => {
     await userEvent.setup().click(screen.getByText(base.name))
 
     expect(onClick).toHaveBeenCalledWith(base.code)
+  })
+
+  it('dice a qué materia equivale cuando es la otra forma de una del pensum', () => {
+    render(<SubjectCard subject={{ ...base, status: 'passed' }} equivalentName="Español Académico" />)
+
+    expect(screen.getByText('Equivale a Español Académico')).toBeInTheDocument()
   })
 })

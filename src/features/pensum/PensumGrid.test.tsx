@@ -150,4 +150,17 @@ describe('PensumGrid', () => {
     expect(screen.queryByRole('button', { name: 'Semestres siguientes' })).not.toBeInTheDocument()
     expect(screen.queryByText('Electivas')).not.toBeInTheDocument()
   })
+
+  it('nombra la materia equivalente en la tarjeta de su pareja', () => {
+    const twin = { ...subjects[1], code: 'LEC101', name: 'Lectoescritura', equivalent_to: 'PRG101' }
+    render(<PensumGrid subjects={[...subjects, twin]} />)
+
+    expect(screen.getByText('Equivale a Programación I')).toBeInTheDocument()
+  })
+
+  it('avisa cuando Cursum no tiene publicado el pensum', () => {
+    render(<PensumGrid subjects={[]} />)
+
+    expect(screen.getByText(/Cursum no tiene publicado el pensum/)).toBeInTheDocument()
+  })
 })

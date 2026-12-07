@@ -13,6 +13,8 @@ export interface Subject {
   nota: number | null
   cursando: boolean
   status: SubjectStatus
+  // Código de la otra forma de esta materia en el mismo pensum: con cursar una basta.
+  equivalent_to?: string | null
 }
 
 export interface ElectiveBank {
