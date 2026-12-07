@@ -54,7 +54,22 @@ export function PensumGrid({ subjects }: Props) {
         isSelected={selectedCode === subject.code}
         isPrereq={isPrerequisiteOf(selectedSubject, subject.code)}
         onClick={handleCardClick}
+        equivalentName={
+          subject.equivalent_to ? subjectsByCode.get(subject.equivalent_to)?.name : undefined
+        }
       />
+    )
+  }
+
+  if (subjects.length === 0) {
+    return (
+      <div>
+        <h2 className="mb-4 text-base font-semibold text-foreground">Pensum</h2>
+        <p className="text-sm text-muted-foreground">
+          Cursum no tiene publicado el pensum de este programa y versión, así que no hay malla que
+          mostrar. Si tu programa tiene otra versión, prueba con ella.
+        </p>
+      </div>
     )
   }
 
